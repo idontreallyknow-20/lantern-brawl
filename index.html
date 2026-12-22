@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Brawl: a two-minute browser arena game by Joseph Leung</title>
+<meta name="description" content="A free top-down arena brawl you can finish in 60 to 120 seconds, made for study breaks by Joseph Leung. Plays in the browser, no download.">
+<meta name="author" content="Joseph Leung">
+<link rel="canonical" href="https://idontreallyknow-20.github.io/lantern-brawl/">
+<link rel="stylesheet" href="motion.css">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0b1022; color: #f6e9cf; }
+  body { font: 15px/1.5 system-ui, sans-serif; overflow: hidden; }
+  #game { position: fixed; inset: 0; }
+  #left {
+    position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+    background: #0b1022;
+    opacity: 0; transform: translateY(var(--m-rise-lg));
+    transition: opacity var(--m-slow) var(--e-out), transform var(--m-slow) var(--e-out);
+    pointer-events: none;
+  }
+  #left.on { opacity: 1; transform: none; pointer-events: auto; }
+  #left p { margin: 0 0 16px; color: #9aa3c4; }
+  #left strong { display: block; color: #f4c58a; font-size: 18px; margin-bottom: 4px; }
+  #left button {
+    font: inherit; color: #1b1424; background: #f4c58a; border: 0; border-radius: 6px;
+    padding: 8px 16px; cursor: pointer;
+    transition: transform var(--m-instant) var(--e-out), opacity var(--m-quick) var(--e-out);
+  }
+  #left button:active { transform: translateY(1px); }
+  #left button:focus-visible { outline: 2px solid #f6e9cf; outline-offset: 3px; }
+  ::selection { background: #f4c58a; color: #1b1424; }
+  @media (prefers-reduced-motion: reduce) { #left { transform: none; } }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="left" aria-live="polite">
+  <div>
+    <strong>Lantern out.</strong>
+    <p>Back to studying. The quilt will be here on your next break.</p>
+    <button id="again" type="button">Play again</button>
+  </div>
+</div>
+<script src="lantern-brawl.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var el = document.getElementById('game');
+    var left = document.getElementById('left');
+    var game = null;
+    function start() {
+      left.classList.remove('on');
+      var opts = { muted: q.get('muted') === '1', onExit: leave };
+      if (q.has('seed')) opts.seed = Number(q.get('seed')) >>> 0;
+      game = window.LanternBrawl.mount(el, opts);
+      window.__game = game;
+    }
+    function leave() {
+      if (game) { game.destroy(); game = null; window.__game = null; }
+      left.classList.add('on');
+      document.getElementById('again').focus();
+    }
+    document.getElementById('again').addEventListener('click', start);
+    start();
+  })();
+</script>
+</body>
+</html>

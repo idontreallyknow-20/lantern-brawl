@@ -1,0 +1,29 @@
+/*
+  Lantern motion. One motion language for the whole setup.
+  Source of truth: ~/.config/rice/motion/motion.css (this file).
+  Other projects keep a copy called motion.css; ~/.config/rice/motion/sync.ps1 refreshes the copies.
+  Rules are in README.md beside this file. Change values here, never in a copy.
+*/
+:root {
+  /* Durations */
+  --m-instant: 90ms;    /* press and toggle feedback */
+  --m-quick: 160ms;     /* hover, focus ring, small state changes */
+  --m-base: 200ms;      /* tabs, cards, panels arriving */
+  --m-slow: 420ms;      /* overlays, page level changes */
+  --m-scene: 1600ms;    /* picture and scene crossfades */
+  --m-ambient: 9000ms;  /* one cycle of a slow loop: breathing glow, drift */
+
+  /* Exits are quicker than entrances: multiply the entrance duration by this */
+  --m-exit: 0.75;
+
+  /* Easing */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);     /* arriving, responding: quick start, long settle */
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* moving from one place on screen to another */
+  --e-in: cubic-bezier(0.4, 0, 1, 1);          /* leaving */
+  --e-ambient: cubic-bezier(0.45, 0, 0.55, 1); /* slow loops, close to a sine wave */
+
+  /* Distance */
+  --m-rise: 8px;        /* small things arriving */
+  --m-rise-lg: 16px;    /* panels and overlays arriving */
+  --m-stagger: 40ms;    /* delay between list items, at most 6 items */
+}
